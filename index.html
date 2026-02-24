@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV. MARTA TRANS | Rental Mobil & Motor Majalengka</title>
+
+<link rel="icon" type="image/png" href="logo-marta.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f4f6f9;color:#111}
+
+/* NAVBAR */
+header{
+position:fixed;
+width:100%;
+top:0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 6%;
+background:rgba(0,0,0,.85);
+z-index:1000;
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo{height:40px}
+
+.logo-text{
+color:#fff;
+font-weight:700;
+font-size:16px;
+}
+
+nav{
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-size:14px;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+display:none;
+font-size:26px;
+color:#fff;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#fff;
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8') center/cover;
+padding:120px 6% 80px;
+}
+
+.hero img{
+height:90px;
+margin-bottom:15px;
+}
+
+.hero h1{
+font-size:32px;
+font-weight:800;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:14px;
+margin-bottom:25px;
+}
+
+.btn{
+padding:12px 22px;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+font-size:14px;
+margin:5px;
+display:inline-block;
+}
+
+.btn-primary{background:#00b4ff;color:#fff}
+.btn-outline{border:2px solid #fff;color:#fff}
+
+/* SECTION */
+section{padding:70px 6%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:24px}
+
+/* ARMADA */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 12px 25px rgba(0,0,0,.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 35px rgba(0,0,0,.15);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:contain;
+background:linear-gradient(180deg,#f8f9fb,#eef1f5);
+padding:15px;
+}
+
+.card-content{
+padding:20px;
+}
+
+.price{
+color:#00b4ff;
+font-weight:700;
+margin:8px 0;
+}
+
+/* BOOKING */
+.booking{
+background:#0d1b2a;
+color:#fff;
+border-radius:15px;
+padding:30px 20px;
+}
+
+.booking input,
+.booking select{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border:none;
+border-radius:8px;
+}
+
+.booking button{
+width:100%;
+padding:14px;
+border:none;
+background:#00b4ff;
+color:#fff;
+font-weight:600;
+border-radius:25px;
+}
+
+/* FOOTER */
+footer{
+background:#000;
+color:#fff;
+text-align:center;
+padding:25px;
+font-size:13px;
+}
+
+.social-icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+margin-top:15px;
+font-size:22px;
+color:#fff;
+background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+width:45px;
+height:45px;
+border-radius:50%;
+transition:.3s;
+}
+
+.social-icon:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px rgba(221,42,123,0.6);
+}
+
+.wa-premium{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px 18px;
+border-radius:50px;
+font-weight:600;
+font-size:15px;
+text-decoration:none;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+animation:waBounce 2s infinite;
+transition:.3s;
+z-index:999;
+}
+
+.wa-premium i{
+font-size:22px;
+}
+
+.wa-premium:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(37,211,102,.7);
+}
+
+/* Bounce Animation */
+@keyframes waBounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-5px);}
+100%{transform:translateY(0);}
+}
+
+/* Mobile version */
+@media(max-width:768px){
+.wa-premium span{
+display:none;
+}
+.wa-premium{
+padding:16px;
+border-radius:50%;
+}
+}
+
+nav{
+position:absolute;
+top:70px;
+right:0;
+background:#000;
+flex-direction:column;
+width:200px;
+padding:20px;
+display:none;
+}
+
+nav.active{display:flex}
+
+.menu-toggle{display:block}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo-container">
+<img src="logo-marta.png" class="logo">
+<div class="logo-text">CV. MARTA TRANS</div>
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="navMenu">
+<a href="#home">Home</a>
+<a href="#armada">Armada</a>
+<a href="#booking">Booking</a>
+<a href="#kontak">Kontak</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<img src="logo-marta.png">
+<h1>Sewa Mobil & Motor Mudah, Cepat, dan Terpercaya</h1>
+<p>Armada Lengkap • Harga Transparan • Siap Antar Jemput Majalengka</p>
+<a href="#booking" class="btn btn-primary">Sewa Sekarang</a>
+<a href="https://wa.me/6281337778873" 
+   class="wa-premium" 
+   target="_blank">
+
+   <i class="fab fa-whatsapp"></i>
+   <span>Chat Admin</span>
+
+</a>
+</div>
+</section>
+
+<section id="armada">
+<div class="section-title">
+<h2>Armada Kami</h2>
+</div>
+
+<div class="grid">
+   <div class="card">
+   <img src="avanza.png">
+   <div class="card-content">
+      <h3>Toyota Avanza</h3>
+      <div class="price">Rp 350.000 / Hari</div>
+   <p>Matic • AC • Manual</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="calya.png">
+   <div class="card-content">
+      <h3>Toyota Calya</h3>
+      <div class="price">Rp 300.000 / Hari</div>
+   <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="brio.png">
+   <div class="card-content">
+      <h3>Honda Brio</h3>
+      <div class="price">Rp 300.000 / Hari</div>
+   <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="wuling.png">
+   <div class="card-content">
+      <h3>Wuling Confero</h3>
+      <div class="price">Rp 300.000 / Hari</div>
+   <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="pcx.png">
+   <div class="card-content">
+      <h3>Honda PCX</h3>
+      <div class="price">Rp 120.000 / Hari</div>
+   <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="beat.png">
+   <div class="card-content">
+      <h3>Honda Beat</h3>
+      <div class="price">Rp 100.000 / Hari</div>
+   <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="scoopy.png">
+   <div class="card-content">
+      <h3>Honda Scoopy</h3>
+      <div class="price">Rp 100.000 / Hari</div>
+   <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+
+<div class="card">
+   <img src="nmax.png">
+   <div class="card-content">
+      <h3>Yamaha Nmax</h3>
+      <div class="price">Rp 120.000 / Hari</div>
+      <p>Matic • Irit • Nyaman</p>
+   </div>
+</div>
+</div>
+</section>
+
+<section id="booking">
+<div class="section-title">
+<h2>Form Booking</h2>
+</div>
+
+<div class="booking">
+<form onsubmit="sendWA(event)">
+<input type="text" id="nama" placeholder="Nama Lengkap" required>
+<select id="kendaraan" required>
+<option value="">Pilih Kendaraan</option>
+<option>Toyota Avanza</option>
+<option>Toyota Calya</option>
+<option>Honda Brio</option>
+<option>Wuling Confero</option>
+<option>Honda PCX</option>
+<option>Honda Beat</option>
+<option>Honda Scoopy</option>
+<option>Yamaha Nmax</option>
+</select>
+<button type="submit">Kirim via WhatsApp</button>
+</form>
+</div>
+</section>
+
+<section id="kontak">
+<div class="section-title">
+<h2>Kontak</h2>
+</div>
+<p><b>Alamat:</b> Blok Jumat, Cisambeng, Palasah, Majalengka</p>
+<p><b>WhatsApp:</b> 081337778873</p>
+<br>
+<iframe src="https://www.google.com/maps?q=Blok+Jumat+Cisambeng+Majalengka&output=embed" height="250" style="width:100%;border-radius:10px;"></iframe>
+</section>
+
+<footer>
+© 2026 CV. MARTA TRANS
+<br>
+
+<a href="https://instagram.com/rentalmobil.majalengka" 
+   target="_blank" 
+   class="social-icon">
+   <i class="fab fa-instagram"></i>
+</a>
+
+</footer>
+
+<a href="https://wa.me/6281337778873" 
+   class="wa-premium" 
+   target="_blank">
+
+   <i class="fab fa-whatsapp"></i>
+   <span>Chat Admin</span>
+
+</a>
+
+<script>
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("active");
+}
+
+function sendWA(e){
+e.preventDefault();
+let nama=document.getElementById("nama").value;
+let kendaraan=document.getElementById("kendaraan").value;
+
+let url="https://wa.me/6281337778873?text=Halo CV MARTA TRANS,%0ASaya ingin booking:%0ANama: "+nama+"%0AJenis Kendaraan: "+kendaraan;
+
+window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
